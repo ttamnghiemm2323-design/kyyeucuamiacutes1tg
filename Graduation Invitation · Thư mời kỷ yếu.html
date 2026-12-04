@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graduation Invitation · Thư mời kỷ yếu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Caveat:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#b9d6f3;--ink:#111;--yellow:#fff25a;--pink:#ffb6d5;--blue:#8fc3ee;--paper:#fffdf3;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--hand:'Caveat',cursive;--mono:'Space Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:linear-gradient(#9cc4ee 0%,#c6def6 55%,#e4effb 100%);font-family:var(--display);color:var(--ink);-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.cloud{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));filter:blur(6px);animation:drift 60s linear infinite alternate}
+.c1{width:520px;height:220px;left:-80px;top:8%}
+.c2{width:620px;height:260px;right:-120px;top:38%;animation-duration:80s}
+.c3{width:480px;height:200px;left:20%;bottom:-40px;animation-duration:70s}
+.c4{width:360px;height:160px;right:25%;top:-30px;animation-duration:90s}
+@keyframes drift{to{transform:translateX(90px)}}
+#stage{position:fixed;left:50%;top:50%;transform-origin:center;}
+.win{position:absolute;inset:0;background:#fff;border-radius:18px;box-shadow:0 0 0 6px rgba(255,255,255,.55),0 30px 80px rgba(40,80,140,.28);overflow:hidden;display:flex;flex-direction:column}
+.bar{height:48px;flex:none;background:#efe9de;display:flex;align-items:center;gap:10px;padding:0 16px;position:relative;z-index:30}
+.dots{display:flex;gap:8px}
+.dots i{width:13px;height:13px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.nb{width:30px;height:30px;border-radius:50%;border:0;background:#fff;font-size:14px;cursor:pointer;color:#444;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.nb:hover{background:#f6f6f6}
+.url{flex:1;max-width:620px;margin:0 auto;height:30px;border-radius:15px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:14px;color:#222;font-family:var(--display);overflow:hidden;white-space:nowrap}
+.url svg{flex:none}
+.content{position:relative;flex:1;overflow:hidden;background:#fff}
+.page{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s;overflow:hidden}
+.page.on{opacity:1;visibility:visible}
+.scroll{overflow-y:auto;padding-bottom:100px}
+.scroll::-webkit-scrollbar{width:0}
+/* polaroid */
+.polaroid{position:absolute;display:block;background:#fff;padding:7px 7px 24px;box-shadow:0 6px 18px rgba(30,60,110,.22);border:1px solid #e8e8e8;cursor:pointer;transform:rotate(var(--r,0deg));transition:transform .25s}
+.polaroid:hover{transform:rotate(0deg) scale(1.06);z-index:6}
+.polaroid input{display:none}
+.polaroid .ph{aspect-ratio:4/5;background:linear-gradient(160deg,#ffd9ea,#cfe4fb);background-size:cover;background-position:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;color:#6b86a8;text-align:center;font-family:var(--mono)}
+.polaroid .ph b{font-size:24px}
+.polaroid.has .ph>*{display:none}
+.polaroid em{position:absolute;left:8px;bottom:5px;font:10px var(--mono);color:#888;font-style:normal}
+.sticker{position:absolute;font-size:34px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2));animation:bob 3.5s ease-in-out infinite;pointer-events:none}
+@keyframes bob{50%{transform:translateY(-7px) rotate(6deg)}}
+.fol{position:absolute;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transform:translate(-50%,-50%);font-family:var(--mono);font-size:14px;color:#111}
+.fol svg{width:var(--fs,112px);height:auto;color:var(--blue);filter:drop-shadow(0 4px 5px rgba(40,90,150,.25));transition:transform .2s}
+.fol:hover svg{transform:scale(1.1) rotate(-4deg)}
+.fol.pink svg{color:var(--pink)}
+.fol .lb{padding:1px 6px;border-radius:4px}
+.fol:hover .lb,.fol:focus-visible .lb{background:#2f6fe4;color:#fff}
+.fol.seen::after{content:"✓";position:absolute;top:0;right:6px;background:#28c840;color:#fff;width:20px;height:20px;border-radius:50%;font-size:12px;line-height:20px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="fld" viewBox="0 0 120 96"><path d="M6 14a8 8 0 0 1 8-8h30l11 11h51a8 8 0 0 1 8 8v59a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="currentColor"/><rect x="18" y="14" width="84" height="40" rx="3" fill="#fff"/><path d="M6 32a8 8 0 0 1 8-8h92a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="currentColor"/><path d="M6 32a8 8 0 0 1 8-8h92a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="#fff" fill-opacity=".3"/></symbol>
+</defs></svg>
+
+<div class="sky"><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div></div>
+
+<div id="stage">
+<div class="win">
+  <div class="bar">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <button class="nb" id="back" aria-label="Quay lại">‹</button>
+    <button class="nb" id="fwd" aria-label="Tiến tới">›</button>
+    <div class="url"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span id="urltxt">www.kyyeu2026.com</span></div>
+  </div>
+
+  <div class="content" id="content">
+
+<!-- ============ HOME ============ -->
+<style>
+#home .title{position:absolute;left:50%;top:var(--ty,43%);transform:translate(-50%,-50%);text-align:center;z-index:3}
+#home h1{font-weight:800;font-size:var(--t1,112px);letter-spacing:-.055em;line-height:.8;text-transform:lowercase}
+#home h1 span{display:inline-block;background:var(--yellow);padding:0 .12em .04em;transform:rotate(-2.5deg);margin-top:.08em;font-size:.93em}
+#home .sub{font:700 14px var(--mono);margin-top:22px;letter-spacing:.04em}
+#home .bubble{position:absolute;background:#e9f1fb;border-radius:18px;padding:8px 16px;font:600 22px var(--hand);box-shadow:0 3px 8px rgba(0,0,0,.12);z-index:4;transform:rotate(3deg)}
+#home .bubble::after{content:"";position:absolute;left:14px;bottom:-9px;border:9px solid transparent;border-top-color:#e9f1fb;border-bottom:0}
+#home .cta{position:absolute;left:50%;top:var(--cy,78%);transform:translateX(-50%);z-index:5;border:2.5px solid #111;background:#fff;color:#111;font:800 19px var(--display);letter-spacing:-.01em;padding:15px 38px;border-radius:50px;cursor:pointer;box-shadow:6px 6px 0 var(--yellow),6px 6px 0 2.5px #111;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
+#home .cta:hover{transform:translateX(calc(-50% + 3px)) translateY(3px);box-shadow:3px 3px 0 var(--yellow),3px 3px 0 2.5px #111;background:var(--yellow)}
+#home .hand{position:absolute;left:calc(50% + 120px);top:calc(var(--cy,78%) + 22px);font-size:36px;z-index:6;animation:poke 1.2s ease-in-out infinite;pointer-events:none}
+@keyframes poke{50%{transform:translate(-10px,-8px)}}
+.land #home{--ty:44%;--t1:112px;--cy:80%}
+.land .h-a{left:72px;top:40px;width:150px;--r:-6deg}.land .h-b{left:150px;top:200px;width:140px;--r:5deg}.land .h-c{left:34px;top:350px;width:150px;--r:-3deg}
+.land .h-d{right:70px;top:90px;width:190px;--r:4deg}.land .h-e{right:150px;top:318px;width:150px;--r:-5deg}
+.land .h-bub{left:620px;top:46px}
+.land .hf1{left:300px;top:490px;--fs:62px}.land .hf2{left:880px;top:480px;--fs:62px}
+.land .s1{left:260px;top:60px}.land .s2{left:840px;top:40px}.land .s3{left:390px;top:330px}.land .s4{left:760px;top:360px}
+.port #home{--ty:33%;--t1:70px;--cy:66%}
+.port .h-a{left:14px;top:18px;width:104px;--r:-6deg}.port .h-d{right:14px;top:40px;width:120px;--r:5deg}
+.port .h-b{left:24px;top:405px;width:112px;--r:5deg}.port .h-e{right:20px;top:395px;width:112px;--r:-5deg}
+.port .h-c{display:none}.port .h-bub{left:150px;top:22px;font-size:19px}
+.port .hf1{left:60px;top:560px;--fs:50px}.port .hf2{left:370px;top:560px;--fs:50px}
+.port .s1{left:140px;top:300px}.port .s2{left:330px;top:290px}.port .s3,.port .s4{display:none}
+.port #home .hand{left:calc(50% + 100px)}
+</style>
+<section class="page on" id="home">
+  <div class="bubble h-bub" id="bubTxt">kỷ yếu 12A1 · 2026</div>
+  <span class="sticker s1">⭐</span><span class="sticker s2" style="animation-delay:-1s">🎓</span><span class="sticker s4" style="animation-delay:-.5s">📸</span>
+  <button class="fol pink hf1" data-go="folders" aria-label="Thư mục"><svg viewBox="0 0 120 96"><use href="#fld"/></svg></button>
+  <button class="fol pink hf2" data-go="photos" aria-label="Ảnh"><svg viewBox="0 0 120 96"><use href="#fld"/></svg></button>
+  <div class="title">
+    <h1>graduation<br><span>invitation</span></h1>
+    <p class="sub" id="subTxt">THƯ MỜI LỄ KỶ YẾU · 20.12.2026</p>
+  </div>
+  <button class="cta" data-go="folders">Mở thư mời của mình</button>
+</section>
+
+<!-- ============ FOLDERS ============ -->
+<style>
+#folders{background:radial-gradient(circle,#dbe8f7 1.2px,transparent 1.4px) 0 0/22px 22px,#fff}
+#folders .note{position:absolute;left:50%;top:var(--ny,47%);transform:translate(-50%,-50%) rotate(-1.5deg);background:#f7efae;padding:16px 30px;font:700 19px var(--mono);box-shadow:0 8px 20px rgba(0,0,0,.15);text-align:center;z-index:2;white-space:nowrap}
+#folders .note::before{content:"";position:absolute;left:50%;top:-12px;width:90px;height:24px;background:rgba(255,182,213,.75);transform:translateX(-50%) rotate(2deg)}
+.land .f1{left:230px;top:150px}.land .f2{left:520px;top:112px}.land .f3{left:820px;top:190px}.land .f4{left:250px;top:400px}.land .f5{left:760px;top:405px}
+.port #folders{--ny:46%}.port #folders .note{font-size:15px;padding:12px 18px}
+.port .f1{left:110px;top:105px}.port .f2{left:310px;top:150px}.port .f3{left:115px;top:290px}.port .f4{left:110px;top:570px}.port .f5{left:315px;top:540px}
+.port #folders .fol{--fs:92px;font-size:13px}.port #folders .note{top:430px}
+.land #folders .fol{--fs:112px}
+</style>
+<section class="page" id="folders">
+  <div class="note">Click vào ô có tên mình nhé!</div>
+</section>
+
+<!-- ============ INFO ============ -->
+<style>
+#info{background:linear-gradient(#fff,#f3f8ff)}
+.grid2{display:grid;gap:22px;padding:28px 34px 0}
+.land .grid2{grid-template-columns:1.15fr .85fr}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 22px rgba(40,80,140,.16);border:1px solid #e6edf7;overflow:hidden}
+.card .ch{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f4f0e6;font:700 12px var(--mono);color:#555}
+.card .ch .dots i{width:10px;height:10px}
+.notes{background:#fffbe3}
+.notes .ch{background:#ffe58a}
+.notes .nb2{padding:20px 24px 24px}
+.notes h2{font:700 38px var(--hand);line-height:1}
+.notes ul{list-style:none;margin-top:14px;font:400 14px/1.5 var(--mono)}
+.notes li{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed #e5d9a0}
+.notes li b{display:block;font-size:11px;letter-spacing:.08em;color:#8a7a2a}
+.notes li i{font-style:normal;font-size:22px}
+.right{display:flex;flex-direction:column;gap:22px}
+.cal .cb{padding:14px;text-align:center}
+.cal .mo{background:#ff4d5e;color:#fff;font:700 13px var(--mono);padding:6px;letter-spacing:.2em}
+.cal .dn{font:800 84px/1 var(--display);letter-spacing:-.05em;margin-top:6px}
+.cal .dw{font:700 13px var(--mono);color:#666}
+.cd{margin-top:10px;display:inline-block;background:var(--yellow);padding:4px 12px;font:700 13px var(--mono);transform:rotate(-2deg)}
+.map svg{display:block;width:100%;height:auto}
+.btns{display:flex;gap:12px;padding:20px 34px 0;flex-wrap:wrap}
+.btn{border:0;cursor:pointer;font:700 14px var(--display);padding:12px 20px;border-radius:30px;background:#111;color:#fff}
+.btn.alt{background:#fff;color:#111;box-shadow:inset 0 0 0 2px #111}
+.btn:hover{transform:translateY(-2px)}
+.samplenote{margin:16px 34px 0;font:11px var(--mono);color:#6b86a8}
+.port .grid2{padding:18px 16px 0}
+.port .btns{padding:16px 16px 0}.port .samplenote{margin:12px 16px 0}
+</style>
+<section class="page scroll" id="info">
+  <div class="grid2">
+    <div class="card notes">
+      <div class="ch"><div class="dots"><i></i><i></i><i></i></div>Notes — You're invited</div>
+      <div class="nb2">
+        <h2>You're invited 🎓</h2>
+        <ul>
+          <li><i>📅</i><div><b>NGÀY</b><span id="iDate"></span></div></li>
+          <li><i>⏰</i><div><b>GIỜ</b><span id="iTime"></span></div></li>
+          <li><i>📍</i><div><b>ĐỊA ĐIỂM</b><span id="iPlace"></span></div></li>
+          <li><i>👗</i><div><b>DRESS CODE</b><span id="iDress"></span></div></li>
+          <li><i>💌</i><div><b>LƯU Ý</b>Mở thư mời này trên điện thoại khi check-in nhé. Đến sớm 30 phút để chụp ảnh cùng nhau!</div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card cal"><div class="ch"><div class="dots"><i></i><i></i><i></i></div>Lịch</div>
+        <div class="mo" id="cMonth">THÁNG 12</div>
+        <div class="cb"><div class="dn" id="cDay">20</div><div class="dw" id="cWd">Chủ nhật</div><div class="cd" id="cd">còn … ngày</div></div>
+      </div>
+      <div class="card map"><div class="ch"><div class="dots"><i></i><i></i><i></i></div>Bản đồ</div>
+        <svg viewBox="0 0 300 170" role="img" aria-label="Bản đồ minh hoạ">
+          <rect width="300" height="170" fill="#e9f1df"/>
+          <path d="M0 120C60 100 90 150 160 135S260 90 300 110V170H0Z" fill="#bfdcf5"/>
+          <path d="M0 40H300M0 85H300M70 0V170M170 0V170M240 0V120" stroke="#fff" stroke-width="9" fill="none"/>
+          <path d="M20 160 280 15" stroke="#fff" stroke-width="6" fill="none"/>
+          <rect x="95" y="52" width="30" height="22" rx="3" fill="#d6e6c4"/><rect x="190" y="95" width="36" height="20" rx="3" fill="#d6e6c4"/>
+          <g transform="translate(170 62)"><circle r="20" fill="#ff4d5e" opacity=".2"/><path d="M0 -22a12 12 0 0 1 12 12c0 9-12 22-12 22S-12 -1 -12 -10A12 12 0 0 1 0 -22Z" fill="#ff4d5e"/><circle cy="-10" r="4.5" fill="#fff"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="btns"><button class="btn" data-go="rsvp">Xác nhận tham dự →</button><button class="btn alt" id="copyInfo">Sao chép lịch hẹn</button></div>
+  <p class="samplenote">* Thông tin ngày giờ, địa điểm đang là bản mẫu. Sửa trong phần CFG ở đầu đoạn script.</p>
+</section>
+
+<!-- ============ PHOTOS ============ -->
+<style>
+#photos{background:linear-gradient(#fff,#f3f8ff)}
+#photos h2{font:800 54px var(--display);letter-spacing:-.05em;padding:26px 34px 0}
+#photos h2 span{background:var(--yellow);padding:0 8px;display:inline-block;transform:rotate(-2deg)}
+#photos p{padding:6px 34px 0;font:12px var(--mono);color:#6b86a8}
+.pgrid{display:grid;gap:26px 22px;padding:26px 40px;grid-template-columns:repeat(3,1fr)}
+.pgrid .polaroid{position:relative;--r:0deg;rotate:var(--rr)}
+.port h2{font-size:38px!important;padding:20px 16px 0!important}.port #photos p{padding:6px 16px 0}
+.port .pgrid{grid-template-columns:repeat(2,1fr);padding:20px 16px}
+</style>
+<section class="page scroll" id="photos">
+  <h2>kỷ niệm <span>12A1</span></h2>
+  <p>Bấm vào từng khung để thêm ảnh của lớp mình 📸</p>
+  <div class="pgrid" id="pgrid"></div>
+</section>
+
+<!-- ============ RSVP ============ -->
+<style>
+#rsvp{background:linear-gradient(#fff,#eef5ff)}
+.chat{max-width:520px;margin:20px auto 0;padding:0 18px}
+.chead{display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:14px;border-bottom:1px solid #e3ecf7;margin-bottom:16px}
+.chead .av{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#ffb6d5,#8fc3ee);display:grid;place-items:center;font-size:26px}
+.chead small{font:12px var(--mono);color:#777}
+.msg{max-width:78%;padding:10px 15px;border-radius:20px;margin:7px 0;font:400 14px/1.45 var(--mono);animation:pop .3s ease both}
+.msg.l{background:#e7ecf3;border-bottom-left-radius:6px}
+.msg.r{background:#2f8cff;color:#fff;margin-left:auto;border-bottom-right-radius:6px}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.ctrl{margin-top:16px;background:#fff;border-radius:18px;padding:14px;box-shadow:0 6px 20px rgba(40,80,140,.14)}
+.ctrl label{display:block;font:700 11px var(--mono);color:#777;margin-bottom:6px;letter-spacing:.06em}
+.ctrl select,.ctrl textarea{width:100%;border:1.5px solid #d9e4f2;border-radius:12px;padding:10px 12px;font:14px var(--mono);background:#fafcff;color:#111}
+.ctrl textarea{resize:none;height:62px;margin-top:0}
+.chips{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.chip{flex:1;min-width:150px;border:0;border-radius:30px;padding:12px 14px;font:700 14px var(--display);cursor:pointer;background:#111;color:#fff}
+.chip.no{background:#fff;color:#111;box-shadow:inset 0 0 0 2px #111}
+.chip:hover{transform:translateY(-2px)}
+.copyrow{margin-top:12px;display:none}
+.copyrow.on{display:block}
+.copyrow small{display:block;margin-top:6px;font:11px var(--mono);color:#6b86a8}
+</style>
+<section class="page scroll" id="rsvp">
+  <div class="chat">
+    <div class="chead"><div class="av">🎓</div><b>Ban tổ chức 12A1</b><small>iMessage · đang hoạt động</small></div>
+    <div id="msgs">
+      <div class="msg l">Hello! Bạn sẽ đến lễ kỷ yếu của tụi mình chứ? 🎓</div>
+      <div class="msg l">Chọn tên rồi trả lời tụi mình nhé 💙</div>
+    </div>
+    <div class="ctrl">
+      <label for="who">TÊN CỦA BẠN</label>
+      <select id="who"></select>
+      <label for="say" style="margin-top:12px">LỜI NHẮN (TUỲ CHỌN)</label>
+      <textarea id="say" placeholder="Nhắn gì đó cho tụi mình…"></textarea>
+      <div class="chips"><button class="chip" data-yes="1">Mình sẽ đến! 🎓</button><button class="chip no" data-yes="0">Tiếc quá, mình bận 🥲</button></div>
+      <div class="copyrow" id="copyrow"><button class="btn alt" id="copyRsvp">Sao chép để gửi cho ban tổ chức</button><small>Trang này chưa tự gửi tin đi. Hãy dán tin đã sao chép vào Zalo/Messenger của lớp.</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- letter layer -->
+<style>
+#layer{position:absolute;inset:0;pointer-events:none;z-index:35}
+.letter{position:absolute;pointer-events:auto;width:var(--lw,520px);background:var(--paper);border-radius:12px;box-shadow:0 20px 50px rgba(20,50,100,.35),0 0 0 1px rgba(0,0,0,.08);animation:openw .35s cubic-bezier(.3,1.4,.5,1) both;overflow:hidden}
+@keyframes openw{from{opacity:0;transform:scale(.85) translateY(20px)}}
+.letter .lt{display:flex;align-items:center;gap:10px;padding:0 12px;height:36px;background:#e9e2d1;cursor:grab;font:700 12px var(--mono);color:#555;touch-action:none;user-select:none}
+.letter .lt .x{width:13px;height:13px;border-radius:50%;background:#ff5f57;border:0;cursor:pointer}
+.letter .lt .x:hover{box-shadow:0 0 0 3px rgba(255,95,87,.3)}
+.letter .lb2{padding:20px 26px 22px;position:relative}
+.letter .to{font:700 12px var(--mono);color:#2f6fe4}
+.letter h3{font:700 36px/1 var(--hand);margin:8px 0 12px}
+.letter p{font:400 13px/1.75 var(--mono);margin-bottom:10px}
+.letter .sg{font:700 28px var(--hand);margin-top:6px}
+.letter .go{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.letter .btn{padding:10px 16px;font-size:13px}
+.letter .stamp{position:absolute;right:18px;top:14px;font-size:34px;transform:rotate(12deg)}
+.port .letter{--lw:392px}
+.port .letter h3{font-size:30px}.port .letter p{font-size:12.5px}
+</style>
+<div id="layer"></div>
+
+  </div>
+</div>
+</div>
+
+<script>
+/* ===== SỬA THÔNG TIN Ở ĐÂY ===== */
+const CFG={
+  cls:'12A1', year:2026,
+  date:'2026-12-20T17:00:00+07:00',
+  dateText:'Chủ nhật, 20.12.2026',
+  time:'17:00 – 21:00 (đón khách từ 16:30)',
+  place:'Hội trường A · Trường THPT ABC',
+  address:'123 Đường Mẫu, TP. Hồ Chí Minh',
+  dress:'Tông xanh trời · trắng · đen',
+  url:'www.kyyeu12a1.com'
+};
+/* mỗi người một thư mục: label hiện dưới thư mục, nội dung thư bên trong */
+const GUESTS=[
+ {id:'tra-giang',label:'@bạn trà giang',cls:'f1',to:'Trà Giang',title:'To my favorite person',
+  body:['Giang ơi, ba năm vừa rồi tụi mình có biết bao nhiêu chuyện để kể: những buổi trốn tiết đi ăn chè, những đêm ôn thi muộn và vô số lần cười không thở nổi.','Lễ kỷ yếu sắp tới mà thiếu bạn là không được đâu. Đến sớm nhé, mình muốn chụp với bạn thật nhiều tấm!'],sign:'— mình và cả lớp 💙'},
+ {id:'anh-le-hai',label:'@anh lê hải',cls:'f2',to:'anh Lê Hải',title:'To the best basketball player 🏀',
+  body:['Gửi anh Hải, người anh bóng rổ số một của tụi em. Năm nay tụi em tốt nghiệp rồi, và buổi kỷ yếu sẽ chẳng trọn vẹn nếu thiếu anh.','Anh nhớ đến sớm, tụi em giữ chỗ gần sân khấu cho anh. Có đi trễ cũng không sao, tụi em vẫn vỗ tay thật to.'],sign:'— tụi em lớp 12A1'},
+ {id:'chi-quynh-chi',label:'@chị quỳnh chi',cls:'f3',to:'chị Quỳnh Chi',title:'To my favorite sister',
+  body:['Chị Chi ơi, cảm ơn chị đã luôn là người lắng nghe, động viên và chỉ đường cho tụi em suốt thời gian qua.','Em muốn mời chị đến chung vui với tụi em trong ngày tụi em khép lại thời áo trắng. Có chị ở đó, em mới thấy ngày này thật sự đầy đủ.'],sign:'— em nhớ chị nhiều 🌷'},
+ {id:'chi-dmy',label:'@chị dmy',cls:'f4',to:'chị Dmy',title:'To chị Dmy ✨',
+  body:['Chị Dmy ơi, tụi em nợ chị rất nhiều lời cảm ơn: vì những lần chị chỉnh ảnh giúp, chị cổ vũ và chị luôn tin tụi em làm được.','Mong chị sắp xếp đến dự lễ kỷ yếu nhé. Máy ảnh để tụi em lo, chị chỉ cần đến và tận hưởng thôi!'],sign:'— em và cả lớp 📸'},
+ {id:'anh-nam-anh',label:'@anh nam anh',cls:'f5',to:'anh Nam Anh',title:'To anh Nam Anh 🎬',
+  body:['Anh Nam Anh ơi, nhờ anh mà tụi em có những thước phim đáng nhớ nhất của năm cuối cấp.','Ngày kỷ yếu này, tụi em muốn anh có mặt ở hàng ghế đầu, xem lại thành quả của chính mình. Anh đến nhé!'],sign:'— tụi em 🎓'}
+];
+</script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage'),layer=$('#layer');
+let W=1040,H=660,scale=1;
+/* --- khung tự co theo màn hình --- */
+function fit(){
+  const port=innerWidth<720&&innerHeight>innerWidth;
+  W=port?430:1040;H=port?800:660;
+  stage.className=port?'port':'land';
+  stage.style.width=W+'px';stage.style.height=H+'px';
+  scale=Math.min((innerWidth-20)/W,(innerHeight-20)/H,1.5);
+  stage.style.transform=`translate(-50%,-50%) scale(${scale})`;
+}
+addEventListener('resize',fit);fit();
+
+/* --- dữ liệu hiển thị --- */
+const ev=new Date(CFG.date);
+$('#iDate').textContent=CFG.dateText;$('#iTime').textContent=CFG.time;
+$('#iPlace').innerHTML=CFG.place+'<br><small style="color:#777">'+CFG.address+'</small>';
+$('#iDress').textContent=CFG.dress;
+$('#cDay').textContent=ev.getDate();
+$('#cMonth').textContent='THÁNG '+(ev.getMonth()+1);
+$('#cWd').textContent=CFG.dateText.split(',')[0];
+$('#bubTxt').textContent='kỷ yếu '+CFG.cls+' · '+CFG.year;
+$('#subTxt').textContent='THƯ MỜI LỄ KỶ YẾU · '+CFG.dateText.split(', ')[1];
+const days=Math.ceil((ev-new Date())/864e5);
+$('#cd').textContent=days>0?'còn '+days+' ngày':days===0?'chính là hôm nay!':'đã diễn ra 🎉';
+const urls={home:CFG.url,folders:CFG.url+'/thu-moi',info:CFG.url+'/chi-tiet',photos:CFG.url+'/ky-niem',rsvp:CFG.url+'/xac-nhan'};
+
+/* --- thư mục --- */
+const fp=$('#folders');
+GUESTS.forEach(g=>{
+  const b=document.createElement('button');b.className='fol '+g.cls;b.dataset.id=g.id;
+  b.innerHTML='<svg viewBox="0 0 120 96"><use href="#fld"/></svg><span class="lb">'+g.label+'</span>';
+  b.onclick=()=>openLetter(g.id);fp.appendChild(b);
+});
+
+/* --- điều hướng --- */
+let hist=['home'],hi=0,cur='home';
+function show(p,push=true){
+  if(!document.getElementById(p))return;
+  $$('.page').forEach(x=>x.classList.toggle('on',x.id===p));
+  $('#urltxt').textContent=urls[p];cur=p;
+  if(p!=='folders')layer.innerHTML='';
+  if(push){hist=hist.slice(0,hi+1);hist.push(p);hi=hist.length-1}
+  const pg=document.getElementById(p);if(pg.classList.contains('scroll'))pg.scrollTop=0;
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t&&!t.classList.contains('fol')||(t&&t.closest('#home')))show(t.dataset.go)});
+$('#back').onclick=()=>{if(hi>0){hi--;show(hist[hi],false)}};
+$('#fwd').onclick=()=>{if(hi<hist.length-1){hi++;show(hist[hi],false)}};
+
+/* --- thư cá nhân (kéo thả được) --- */
+function openLetter(id,fromHash){
+  const g=GUESTS.find(x=>x.id===id);if(!g)return;
+  layer.innerHTML='';
+  const el=document.createElement('div');el.className='letter';
+  el.innerHTML='<div class="lt"><button class="x" aria-label="Đóng"></button><span>Thư mời — '+g.label+'</span></div>'
+   +'<div class="lb2"><span class="stamp">💌</span><div class="to">TO: '+g.label+'</div><h3>'+g.title+'</h3>'
+   +g.body.map(t=>'<p>'+t+'</p>').join('')+'<div class="sg">'+g.sign+'</div>'
+   +'<div class="go"><button class="btn" data-go="info">Xem chi tiết lễ kỷ yếu →</button><button class="btn alt" data-rsvp="'+g.id+'">Xác nhận luôn</button></div></div>';
+  layer.appendChild(el);
+  const w=el.offsetWidth,h=el.offsetHeight;
+  el.style.left=((W-w)/2)+'px';el.style.top=Math.max(8,(H-48-h)/2-20)+'px';
+  el.querySelector('.x').onclick=()=>{layer.innerHTML='';try{history.replaceState(null,'',location.pathname)}catch(e){}};
+  el.querySelector('[data-rsvp]').onclick=()=>{show('rsvp');$('#who').value=g.id};
+  drag(el,el.querySelector('.lt'));
+  $$('#folders .fol').forEach(f=>{if(f.dataset.id===id)f.classList.add('seen')});
+  if(!fromHash){try{location.hash=id}catch(e){}}
+}
+function drag(win,h){
+  h.addEventListener('pointerdown',e=>{
+    if(e.target.closest('.x'))return;
+    const sx=e.clientX,sy=e.clientY,ox=win.offsetLeft,oy=win.offsetTop;
+    h.setPointerCapture(e.pointerId);h.style.cursor='grabbing';
+    const mv=ev=>{win.style.left=(ox+(ev.clientX-sx)/scale)+'px';win.style.top=(oy+(ev.clientY-sy)/scale)+'px'};
+    const up=()=>{h.style.cursor='';h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up)};
+    h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);
+  });
+}
+addEventListener('keydown',e=>{if(e.key==='Escape')layer.innerHTML=''});
+function fromHash(){const id=location.hash.slice(1);if(GUESTS.some(g=>g.id===id)){show('folders');openLetter(id,true)}}
+addEventListener('hashchange',fromHash);
+
+/* --- ảnh tải lên --- */
+document.addEventListener('change',e=>{
+  const i=e.target;if(!i.matches('.polaroid input'))return;
+  const f=i.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{const p=i.closest('.polaroid');p.querySelector('.ph').style.backgroundImage='url('+r.result+')';p.classList.add('has')};
+  r.readAsDataURL(f);
+});
+const pg=$('#pgrid'),caps=['lop-minh.jpg','sinh-nhat.png','chuyen-di.jpg','san-truong.jpg','gio-ra-choi.png','tiet-cuoi.jpg'],rot=[-3,2,-2,3,-1,2];
+caps.forEach((c,i)=>{const l=document.createElement('label');l.className='polaroid';l.style.setProperty('--rr',rot[i]+'deg');
+  l.innerHTML='<input type="file" accept="image/*"><div class="ph"><b>＋</b>thêm ảnh</div><em>'+c+'</em>';pg.appendChild(l)});
+
+/* --- xác nhận tham dự --- */
+const who=$('#who');
+who.innerHTML=GUESTS.map(g=>'<option value="'+g.id+'">'+g.label+'</option>').join('')+'<option value="other">Khách khác</option>';
+const msgs=$('#msgs');let lastTxt='';
+function bubble(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;msgs.appendChild(d);d.scrollIntoView({block:'nearest',behavior:'smooth'})}
+$$('.chip').forEach(b=>b.onclick=()=>{
+  const yes=b.dataset.yes==='1',opt=who.options[who.selectedIndex].text,note=$('#say').value.trim();
+  bubble((yes?'Mình sẽ đến! 🎓':'Tiếc quá, mình bận 🥲')+(note?'\n'+note:''),'r');
+  setTimeout(()=>bubble(yes?'Yay! Hẹn gặp '+opt.replace('@','')+' ngày '+CFG.dateText.split(', ')[1]+' nhé 🎉':'Tụi mình hơi tiếc, nhưng vẫn gửi nhiều thương 💙','l'),500);
+  lastTxt='['+CFG.cls+' kỷ yếu '+CFG.year+'] '+opt+': '+(yes?'SẼ ĐẾN':'KHÔNG THỂ ĐẾN')+(note?' — '+note:'');
+  $('#copyrow').classList.add('on');$('#say').value='';
+  try{localStorage.setItem('rsvp-'+who.value,yes?'1':'0')}catch(e){}
+});
+function copy(t,btn,done){
+  const ok=()=>{const o=btn.textContent;btn.textContent=done;setTimeout(()=>btn.textContent=o,1600)};
+  try{navigator.clipboard.writeText(t).then(ok,()=>{})}catch(e){}
+}
+$('#copyRsvp').onclick=e=>copy(lastTxt,e.target,'Đã sao chép ✓');
+$('#copyInfo').onclick=e=>copy('Lễ kỷ yếu '+CFG.cls+' — '+CFG.dateText+', '+CFG.time+' tại '+CFG.place+', '+CFG.address,e.target,'Đã sao chép ✓');
+
+show('home',false);fromHash();
+</script>
+</body>
+</html>
