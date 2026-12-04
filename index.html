@@ -82,9 +82,6 @@ body{background:linear-gradient(#9cc4ee 0%,#c6def6 55%,#e4effb 100%);font-family
 #home .title{position:absolute;left:50%;top:var(--ty,43%);transform:translate(-50%,-50%);text-align:center;z-index:3}
 #home h1{font-weight:800;font-size:var(--t1,112px);letter-spacing:-.055em;line-height:.8;text-transform:lowercase}
 #home h1 span{display:inline-block;background:var(--yellow);padding:0 .12em .04em;transform:rotate(-2.5deg);margin-top:.08em;font-size:.93em}
-#home .sub{font:700 14px var(--mono);margin-top:22px;letter-spacing:.04em}
-#home .bubble{position:absolute;background:#e9f1fb;border-radius:18px;padding:8px 16px;font:600 22px var(--hand);box-shadow:0 3px 8px rgba(0,0,0,.12);z-index:4;transform:rotate(3deg)}
-#home .bubble::after{content:"";position:absolute;left:14px;bottom:-9px;border:9px solid transparent;border-top-color:#e9f1fb;border-bottom:0}
 #home .cta{position:absolute;left:50%;top:var(--cy,78%);transform:translateX(-50%);z-index:5;border:2.5px solid #111;background:#fff;color:#111;font:800 19px var(--display);letter-spacing:-.01em;padding:15px 38px;border-radius:50px;cursor:pointer;box-shadow:6px 6px 0 var(--yellow),6px 6px 0 2.5px #111;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
 #home .cta:hover{transform:translateX(calc(-50% + 3px)) translateY(3px);box-shadow:3px 3px 0 var(--yellow),3px 3px 0 2.5px #111;background:var(--yellow)}
 #home .hand{position:absolute;left:calc(50% + 120px);top:calc(var(--cy,78%) + 22px);font-size:36px;z-index:6;animation:poke 1.2s ease-in-out infinite;pointer-events:none}
@@ -92,25 +89,22 @@ body{background:linear-gradient(#9cc4ee 0%,#c6def6 55%,#e4effb 100%);font-family
 .land #home{--ty:44%;--t1:112px;--cy:80%}
 .land .h-a{left:72px;top:40px;width:150px;--r:-6deg}.land .h-b{left:150px;top:200px;width:140px;--r:5deg}.land .h-c{left:34px;top:350px;width:150px;--r:-3deg}
 .land .h-d{right:70px;top:90px;width:190px;--r:4deg}.land .h-e{right:150px;top:318px;width:150px;--r:-5deg}
-.land .h-bub{left:620px;top:46px}
 .land .hf1{left:300px;top:490px;--fs:62px}.land .hf2{left:880px;top:480px;--fs:62px}
 .land .s1{left:260px;top:60px}.land .s2{left:840px;top:40px}.land .s3{left:390px;top:330px}.land .s4{left:760px;top:360px}
 .port #home{--ty:33%;--t1:70px;--cy:66%}
 .port .h-a{left:14px;top:18px;width:104px;--r:-6deg}.port .h-d{right:14px;top:40px;width:120px;--r:5deg}
 .port .h-b{left:24px;top:405px;width:112px;--r:5deg}.port .h-e{right:20px;top:395px;width:112px;--r:-5deg}
-.port .h-c{display:none}.port .h-bub{left:150px;top:22px;font-size:19px}
+.port .h-c{display:none}
 .port .hf1{left:60px;top:560px;--fs:50px}.port .hf2{left:370px;top:560px;--fs:50px}
 .port .s1{left:140px;top:300px}.port .s2{left:330px;top:290px}.port .s3,.port .s4{display:none}
 .port #home .hand{left:calc(50% + 100px)}
 </style>
 <section class="page on" id="home">
-  <div class="bubble h-bub" id="bubTxt">kỷ yếu 12A1 · 2026</div>
   <span class="sticker s1">⭐</span><span class="sticker s2" style="animation-delay:-1s">🎓</span><span class="sticker s4" style="animation-delay:-.5s">📸</span>
   <button class="fol pink hf1" data-go="folders" aria-label="Thư mục"><svg viewBox="0 0 120 96"><use href="#fld"/></svg></button>
   <button class="fol pink hf2" data-go="photos" aria-label="Ảnh"><svg viewBox="0 0 120 96"><use href="#fld"/></svg></button>
   <div class="title">
     <h1>graduation<br><span>invitation</span></h1>
-    <p class="sub" id="subTxt">THƯ MỜI LỄ KỶ YẾU · 20.12.2026</p>
   </div>
   <button class="cta" data-go="folders">Mở thư mời của mình</button>
 </section>
@@ -118,15 +112,21 @@ body{background:linear-gradient(#9cc4ee 0%,#c6def6 55%,#e4effb 100%);font-family
 <!-- ============ FOLDERS ============ -->
 <style>
 #folders{background:radial-gradient(circle,#dbe8f7 1.2px,transparent 1.4px) 0 0/22px 22px,#fff}
+#folders .bubble{position:absolute;left:50%;top:18px;transform:translateX(-50%) rotate(-1.5deg);background:#e9f1fb;border-radius:18px;padding:8px 18px;font:600 22px var(--hand);box-shadow:0 3px 8px rgba(0,0,0,.12);z-index:4;white-space:nowrap}
+#folders .sub{position:absolute;left:50%;top:70px;transform:translateX(-50%);font:700 13px var(--mono);letter-spacing:.04em;color:#4a6b90;z-index:4;white-space:nowrap}
 #folders .note{position:absolute;left:50%;top:var(--ny,47%);transform:translate(-50%,-50%) rotate(-1.5deg);background:#f7efae;padding:16px 30px;font:700 19px var(--mono);box-shadow:0 8px 20px rgba(0,0,0,.15);text-align:center;z-index:2;white-space:nowrap}
 #folders .note::before{content:"";position:absolute;left:50%;top:-12px;width:90px;height:24px;background:rgba(255,182,213,.75);transform:translateX(-50%) rotate(2deg)}
 .land .f1{left:230px;top:150px}.land .f2{left:520px;top:112px}.land .f3{left:820px;top:190px}.land .f4{left:250px;top:400px}.land .f5{left:760px;top:405px}
 .port #folders{--ny:46%}.port #folders .note{font-size:15px;padding:12px 18px}
+.port #folders .bubble{font-size:17px;top:12px;padding:6px 14px}
+.port #folders .sub{font-size:10px;top:52px;letter-spacing:.02em}
 .port .f1{left:110px;top:105px}.port .f2{left:310px;top:150px}.port .f3{left:115px;top:290px}.port .f4{left:110px;top:570px}.port .f5{left:315px;top:540px}
 .port #folders .fol{--fs:92px;font-size:13px}.port #folders .note{top:430px}
 .land #folders .fol{--fs:112px}
 </style>
 <section class="page" id="folders">
+  <div class="bubble" id="bubTxt">kỷ yếu 12A1 · 2026</div>
+  <p class="sub" id="subTxt">THƯ MỜI LỄ KỶ YẾU · 20.12.2026</p>
   <div class="note">Click vào ô có tên mình nhé!</div>
 </section>
 
@@ -294,16 +294,21 @@ const CFG={
 };
 /* mỗi người một thư mục: label hiện dưới thư mục, nội dung thư bên trong */
 const GUESTS=[
- {id:'tra-giang',label:'@bạn trà giang',cls:'f1',to:'Trà Giang',title:'To my favorite person',
-  body:['Giang ơi, ba năm vừa rồi tụi mình có biết bao nhiêu chuyện để kể: những buổi trốn tiết đi ăn chè, những đêm ôn thi muộn và vô số lần cười không thở nổi.','Lễ kỷ yếu sắp tới mà thiếu bạn là không được đâu. Đến sớm nhé, mình muốn chụp với bạn thật nhiều tấm!'],sign:'— mình và cả lớp 💙'},
- {id:'anh-le-hai',label:'@anh lê hải',cls:'f2',to:'anh Lê Hải',title:'To the best basketball player 🏀',
-  body:['Gửi anh Hải, người anh bóng rổ số một của tụi em. Năm nay tụi em tốt nghiệp rồi, và buổi kỷ yếu sẽ chẳng trọn vẹn nếu thiếu anh.','Anh nhớ đến sớm, tụi em giữ chỗ gần sân khấu cho anh. Có đi trễ cũng không sao, tụi em vẫn vỗ tay thật to.'],sign:'— tụi em lớp 12A1'},
+ {id:'tra-giang',label:'@giang bếu',cls:'f1',to:'Giang',title:'to giang bếu',
+  body:["Tbh, even though we haven’t hung out as much during middle school, you’re still one of my closest day-one friends since elementary school! Now that I’m finally wrapping up this chapter, my grad shoot just wouldn't hit the same without you. Pull up, catch up, and let's take some iconic photos together"],
+  sign:'from mia w/ love'},
+ {id:'anh-le-hai',label:'@anh lê hải',cls:'f2',to:'anh Lê Hải',title:'To the best basketball player aka lê hải',
+  body:["You’ve always been the coolest big bro around=))) and I’m super grateful for all the fun times that we’ve had together. Now that I’m finally wrapping up middle school so make sure that you pull up to my grad shoot so we can take some photos together=))"],
+  sign:'from mia w/ love'},
  {id:'chi-quynh-chi',label:'@chị quỳnh chi',cls:'f3',to:'chị Quỳnh Chi',title:'To my favorite sister',
-  body:['Chị Chi ơi, cảm ơn chị đã luôn là người lắng nghe, động viên và chỉ đường cho tụi em suốt thời gian qua.','Em muốn mời chị đến chung vui với tụi em trong ngày tụi em khép lại thời áo trắng. Có chị ở đó, em mới thấy ngày này thật sự đầy đủ.'],sign:'— em nhớ chị nhiều 🌷'},
- {id:'chi-dmy',label:'@chị dmy',cls:'f4',to:'chị Dmy',title:'To chị Dmy ✨',
-  body:['Chị Dmy ơi, tụi em nợ chị rất nhiều lời cảm ơn: vì những lần chị chỉnh ảnh giúp, chị cổ vũ và chị luôn tin tụi em làm được.','Mong chị sắp xếp đến dự lễ kỷ yếu nhé. Máy ảnh để tụi em lo, chị chỉ cần đến và tận hưởng thôi!'],sign:'— em và cả lớp 📸'},
- {id:'anh-nam-anh',label:'@anh nam anh',cls:'f5',to:'anh Nam Anh',title:'To anh Nam Anh 🎬',
-  body:['Anh Nam Anh ơi, nhờ anh mà tụi em có những thước phim đáng nhớ nhất của năm cuối cấp.','Ngày kỷ yếu này, tụi em muốn anh có mặt ở hàng ghế đầu, xem lại thành quả của chính mình. Anh đến nhé!'],sign:'— tụi em 🎓'}
+  body:["Thinking back on all the years we’ve played and hung out together (which has been for such a long time to be honest ><), you’re honestly the closest person to me — almost like my soulmate. Now I’m wrapping up secondary school so I really want you to be there with me on that special day !!!!","Please come hang out with me, take a ton of photos and let's make this memory super special together =))))"],
+  sign:'from mia w/ love'},
+ {id:'chi-dmy',label:'@c mèo',cls:'f4',to:'chị Dmy',title:'To c meo i cư kawaii',
+  body:["Tbh, even though we’ve only started hanging out recently, you’ve quickly become 1 of my favorite people to be around! Since Im wrapping up middle school soon, I’d love for you to pull up to my grad shoot, hang out, and take some cute photos together <3"],
+  sign:'from mia w/ love'},
+ {id:'anh-nam-anh',label:'@nam anh',cls:'f5',to:'anh Nam Anh',title:'To nam anh aka lamelo lê',
+  body:["Tbh, since we’ve hung out & messed around for ages and made tons of memories together, my grad shoot just wouldn't hit the same without you bro. Pull up, strike a pose, and let's capture more good times before I wrap up middle school =))))"],
+  sign:'from mia w/ love'}
 ];
 </script>
 <script>
